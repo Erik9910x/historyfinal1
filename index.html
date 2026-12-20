@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập và Luyện thi Lịch sử 11 - Cuối kỳ 1</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    .tab-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.25);
+    }
+    mark.kw {
+      background-color: #e0e7ff;
+      color: #3730a3;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    /* Custom scrollbar for nav & palette */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">Ôn tập Lịch sử 11</h1>
+          <p class="text-xs text-slate-500">Cuối kỳ 1 • Năm học 2026 - 2027</p>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-full border border-indigo-100">
+        <span>4 phần ôn luyện • Tối ưu máy tính & điện thoại</span>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <div class="max-w-6xl mx-auto px-4 pb-2.5 overflow-x-auto no-scrollbar">
+      <nav class="flex gap-1.5 min-w-max" id="main-nav">
+        <button data-tab="essay" class="tab-btn tab-active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          <span>1. Tổng hợp Tự luận</span>
+        </button>
+        <button data-tab="mcq" class="tab-btn text-slate-600 hover:bg-slate-100 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          <span>2. Trắc nghiệm (70 câu)</span>
+        </button>
+        <button data-tab="tf" class="tab-btn text-slate-600 hover:bg-slate-100 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          <span>3. Đúng / Sai (12 câu)</span>
+        </button>
+        <button data-tab="exam" class="tab-btn text-slate-600 hover:bg-slate-100 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          <span>4. Luyện đề ngẫu nhiên</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- ==================== TAB 1: TỔNG HỢP TỰ LUẬN ==================== -->
+    <section id="tab-essay" class="space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="essay-search" type="text" placeholder="Tìm kiếm nhanh từ khóa tự luận..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-3">
+            <span id="essay-progress-text" class="text-sm font-semibold text-indigo-700">Đã thuộc: 0 / 15 ý</span>
+            <button id="essay-reset-btn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+              Đặt lại
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="essay-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="essay-container" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 2: TRẮC NGHIỆM (70 CÂU) ==================== -->
+    <section id="tab-mcq" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-lg text-slate-900">Ngân hàng 70 câu Trắc nghiệm khách quan</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Đông Nam Á từ thế kỉ XVI đến đầu thế kỉ XX & Công cuộc cải cách ở Xiêm</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="mcq-retry-btn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              Làm lại toàn bộ
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap gap-1.5" id="mcq-filters">
+            <button data-filter="all" class="mcq-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Tất cả (70)</button>
+            <button data-filter="unanswered" class="mcq-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Chưa làm</button>
+            <button data-filter="wrong" class="mcq-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Làm sai</button>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="text-slate-600">Đã làm: <span id="mcq-done-count" class="text-indigo-600">0</span>/70</span>
+            <span class="text-emerald-600">Đúng: <span id="mcq-correct-count">0</span></span>
+            <span class="text-rose-600">Sai: <span id="mcq-wrong-count">0</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="mcq-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ĐÚNG / SAI (12 CÂU) ==================== -->
+    <section id="tab-tf" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-lg text-slate-900">Đúng / Sai theo tư liệu đọc hiểu (12 câu)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Gồm 4 câu từ văn bản và 8 câu từ file PDF. Chọn T (Đúng) / F (Sai) rồi kiểm tra đáp án.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="tf-check-all-btn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+            Kiểm tra toàn bộ
+          </button>
+          <button id="tf-reset-all-btn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            Làm lại
+          </button>
+        </div>
+      </div>
+
+      <div id="tf-container" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: LUYỆN ĐỀ NGẪU NHIÊN ==================== -->
+    <section id="tab-exam" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-700 font-mono font-bold text-base">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="exam-timer">30:00</span>
+          </div>
+          <span class="hidden sm:inline text-xs text-slate-500">20 câu Trắc nghiệm (5đ) + 3 câu Đúng/Sai (5đ) = 10 điểm</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="exam-new-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+            Tạo đề mới
+          </button>
+          <button id="exam-submit-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            Nộp bài & Chấm điểm
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Banner -->
+      <div id="exam-result-banner" class="hidden bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-5 shadow-md flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-bold">Kết quả bài thi thử</h3>
+          <p id="exam-result-detail" class="text-indigo-100 text-sm mt-1"></p>
+        </div>
+        <div class="bg-white/15 backdrop-blur px-6 py-3 rounded-2xl text-center">
+          <div class="text-xs uppercase tracking-wider text-indigo-100">Tổng điểm / 10</div>
+          <div id="exam-total-score" class="text-3xl font-extrabold">0.00</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+        <div class="lg:col-span-3 space-y-6" id="exam-questions-container"></div>
+        <div class="lg:col-span-1">
+          <div class="sticky top-28 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+            <h4 class="font-bold text-sm text-slate-800">Bảng điều hướng nhanh</h4>
+            <div>
+              <p class="text-xs text-slate-500 mb-2">Phần I: Trắc nghiệm (20 câu)</p>
+              <div id="palette-mcq" class="grid grid-cols-5 gap-1.5"></div>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 mb-2">Phần II: Đúng / Sai (3 câu)</p>
+              <div id="palette-tf" class="grid grid-cols-3 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. DỮ LIỆU TỰ LUẬN
+    // =========================================================
+    const ESSAY_DATA = [
+      {
+        id: 'bai-4',
+        title: 'Bài 4. Sự phát triển của chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay',
+        sections: [
+          {
+            heading: '2. Nguyên nhân sụp đổ của chủ nghĩa xã hội ở Đông Âu và Liên Xô',
+            points: [
+              { id: 'b4-1', label: 'Thứ nhất', text: 'Đường lối lãnh đạo của Đảng Cộng sản Liên Xô và các nước Đông Âu mang tính chủ quan, duy ý chí; áp dụng máy móc mô hình kinh tế tập trung, quan liêu, bao cấp; chậm đổi mới cơ chế và hệ thống quản lí kinh tế.', kw: ['chủ quan, duy ý chí', 'tập trung, quan liêu, bao cấp', 'chậm đổi mới'] },
+              { id: 'b4-2', label: 'Thứ hai', text: 'Những thành tựu của cuộc cách mạng khoa học – công nghệ hiện đại không được áp dụng kịp thời vào sản xuất; năng suất lao động suy giảm, khủng hoảng kinh tế kéo dài.', kw: ['khoa học – công nghệ', 'năng suất lao động suy giảm', 'khủng hoảng kinh tế'] },
+              { id: 'b4-3', label: 'Thứ ba', text: 'Quá trình cải cách, cải tổ phạm sai lầm nghiêm trọng về đường lối, cách thức tiến hành; xoá bỏ vai trò lãnh đạo của Đảng cộng sản.', kw: ['sai lầm nghiêm trọng', 'xoá bỏ vai trò lãnh đạo của Đảng'] },
+              { id: 'b4-4', label: 'Thứ tư', text: 'Hoạt động chống phá của các lực lượng thù địch ở trong nước và các thế lực bên ngoài.', kw: ['chống phá', 'lực lượng thù địch'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bai-6',
+        title: 'Bài 6. Hành trình đi đến độc lập dân tộc ở Đông Nam Á',
+        sections: [
+          {
+            heading: '3a. Những ảnh hưởng của chế độ thực dân',
+            points: [
+              { id: 'b6-a1', label: 'Về kinh tế', text: 'Phần lớn các nước Đông Nam Á vẫn là những nước nông nghiệp lạc hậu và lệ thuộc vào nước ngoài, một số nước trong khu vực rơi vào tình trạng thiếu lương thực, đói kém.', kw: ['nông nghiệp lạc hậu', 'lệ thuộc', 'thiếu lương thực, đói kém'] },
+              { id: 'b6-a2', label: 'Về chính trị', text: 'Thực hiện chính sách “chia để trị”, áp đặt bộ máy cai trị, chính sách “ngu dân” đã để lại hậu quả nặng nề và lâu dài cho các nước Đông Nam Á.', kw: ['chia để trị', 'ngu dân', 'hậu quả nặng nề'] },
+              { id: 'b6-a3', label: 'Về văn hoá', text: 'Chính sách nô dịch, áp đặt văn hoá ngoại lai, hạn chế giáo dục ở thuộc địa đã ảnh hưởng tiêu cực đến việc bảo vệ và phát huy những giá trị truyền thống của nền văn hoá dân tộc ở các nước Đông Nam Á.', kw: ['nô dịch', 'văn hoá ngoại lai', 'hạn chế giáo dục'] },
+              { id: 'b6-a4', label: 'Thay đổi khách quan', text: 'Xây dựng cơ sở hạ tầng (mở mang đường giao thông, hình thành nhiều phố cảng mới,…), du nhập nền sản xuất công nghiệp, thúc đẩy phát triển một số yếu tố về văn hoá như chữ viết, giáo dục, tôn giáo,…', kw: ['cơ sở hạ tầng', 'sản xuất công nghiệp', 'chữ viết, giáo dục, tôn giáo'] }
+            ]
+          },
+          {
+            heading: '3b. Quá trình tái thiết và phát triển sau khi giành được độc lập',
+            points: [
+              { id: 'b6-b1', label: 'Nhóm 5 nước sáng lập ASEAN (GĐ 1)', text: 'Sau khi giành độc lập, Thái Lan, Xin-ga-po, Phi-lip-pin, Ma-lai-xi-a, In-đô-nê-xi-a tiến hành chiến lược công nghiệp hoá thay thế nhập khẩu từ những năm 50 của thế kỉ XX, với mục tiêu xây dựng nền kinh tế độc lập, tự chủ.', kw: ['công nghiệp hoá thay thế nhập khẩu', 'những năm 50', 'độc lập, tự chủ'] },
+              { id: 'b6-b2', label: 'Nhóm 5 nước sáng lập ASEAN (GĐ 2)', text: 'Trong giai đoạn tiếp theo, các nước sáng lập ASEAN lần lượt thực hiện chiến lược công nghiệp hoá hướng tới xuất khẩu, tập trung phát triển khu vực sản xuất hàng hoá xuất khẩu.', kw: ['hướng tới xuất khẩu', 'hàng hoá xuất khẩu'] },
+              { id: 'b6-b3', label: 'Việt Nam, Lào, Cam-pu-chia', text: 'Từng bước chuyển sang nền kinh tế thị trường, tiến hành công nghiệp hoá từ cuối thập kỉ 80 – 90 của thế kỉ XX.', kw: ['kinh tế thị trường', 'thập kỉ 80 – 90'] },
+              { id: 'b6-b4', label: 'Bru-nây', text: 'Năm 1984, sau khi giành độc lập, Bru-nây thực hiện đa dạng hoá nền kinh tế.', kw: ['1984', 'đa dạng hoá'] },
+              { id: 'b6-b5', label: 'Mi-an-ma', text: 'Cải cách kinh tế từ cuối năm 1998.', kw: ['cải cách kinh tế', '1998'] },
+              { id: 'b6-b6', label: 'Ti-mo Lét-xtê', text: 'Sau 2002, phát triển đan xen xung đột, bất ổn.', kw: ['2002', 'xung đột, bất ổn'] },
+              { id: 'b6-b7', label: 'Thành tựu chung', text: 'Các nước Đông Nam Á đã đạt những thành tựu to lớn về kinh tế, tốc độ tăng trưởng hằng năm đạt mức cao, đời sống xã hội có những chuyển biến tích cực.', kw: ['tăng trưởng hằng năm đạt mức cao', 'chuyển biến tích cực'] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 2. DỮ LIỆU 70 CÂU TRẮC NGHIỆM
+    // =========================================================
+    const MCQ_DATA = [
+      { id: 1, q: "Từ đầu thế kỉ XVI, các nước phương Tây bắt đầu", o: ["hoàn thành quá trình xâm nhập vào các nước Đông Bắc Á.", "mở rộng quá trình xâm nhập vào các nước Đông Nam Á.", "kết thúc quá trình xâm lược các nước ở châu Á.", "chuẩn bị mở các cuộc tấn công xâm lược các nước ở châu Á."], a: 1 },
+      { id: 2, q: "Thế kỉ XVI - XIX, các nước TD phương Tây sử dụng cách thức chủ yếu nào để xâm nhập vào khu vực Đông Nam Á?", o: ["Buôn bán và truyền giáo.", "Đầu tư phát triển kinh tế.", "Mở rộng giao lưu văn hóa.", "Xây dựng cơ sở hạ tầng."], a: 0 },
+      { id: 3, q: "Các nước Đông Nam Á bị các nước TD phương Tây xâm lược trong bối cảnh nào sau đây?", o: ["Kinh tế phát triển mạnh mẽ.", "Suy thoái, khủng hoảng.", "Chế độ phong kiến lớn mạnh.", "Thể chế quân chủ ở đỉnh cao."], a: 1 },
+      { id: 4, q: "Giữa thế kỉ XVI, Phi-líp-pin chính thức bị thực dân nào xâm lược và thống trị?", o: ["Anh.", "Pháp.", "Hà Lan.", "Tây Ban Nha."], a: 3 },
+      { id: 5, q: "Cuối thế kỉ XVI, thực dân Hà Lan tiến hành xâm lược quốc gia nào sau đây?", o: ["Miến Điện.", "In-đô-nê-xi-a.", "Xin-ga-po.", "Cam-pu-chia."], a: 1 },
+      { id: 6, q: "Một trong những thủ đoạn để thực dân phương Tây hoàn thành quá trình xâm lược các nước Đông Nam Á hải đảo là", o: ["chiến tranh xâm lược.", "cải cách văn hóa.", "đầu tư vốn vào kinh tế.", "giao lưu về kĩ thuật."], a: 0 },
+      { id: 7, q: "Đầu thế kỉ XX, các nước thực dân phương Tây đã", o: ["kết thúc quá trình bành trướng thuộc địa ở châu Á.", "thúc đẩy các cuộc chiến tranh xâm lược ở châu Âu.", "hoàn thành quá trình thôn tính Đông Nam Á.", "tiến hành các cuộc chiến tranh giành thuộc địa."], a: 2 },
+      { id: 8, q: "Trải qua hơn 60 năm (1824-1885), thực dân Anh chiếm được", o: ["Việt Nam.", "Lào.", "Campuchia.", "Miến Điện."], a: 3 },
+      { id: 9, q: "Đầu thế kỉ XX hầu hết các nước trong khu vực Đông Nam Á trở thành", o: ["trung tâm giao lưu văn hóa Đông - Tây.", "thuộc địa của thực dân phương Tây.", "khu vực buôn bán giao thương lớn trên thế giới.", "khu vực phát triển kinh tế năng động."], a: 1 },
+      { id: 10, q: "Đầu thế kỉ XX, Vương quốc Xiêm là quốc gia", o: ["phát triển về khoa học – kĩ thuật.", "độc lập, nhưng lệ thuộc vào nước ngoài.", "lớn mạnh về quân sự ở Đông Nam Á.", "có nền kinh tế phát triển mạnh ở khu vực."], a: 1 },
+      { id: 11, q: "Các nước phương Tây thực hiện chính sách cai trị ở Đông Nam Á trên những lĩnh vực nào?", o: ["Chính trị, kinh tế, chính trị- xã hội.", "Văn hóa, giáo dục, kinh tế.", "Chính trị, kinh tế, quân sự.", "Kinh tế, quân sự, giáo dục."], a: 0 },
+      { id: 12, q: "Quá trình xâm lược của thực dân phương Tây vào khu vực Đông Nam Á diễn ra trong bối cảnh chế độ chính trị như thế nào?", o: ["chế độ phong kiến bị khủng hoảng, suy thoái.", "chế độ phong kiến ổn định, phát triển.", "chủ nghĩa tư bản được xác lập ở nhiều nước.", "chủ nghĩa tư bản phát triển thành chủ nghĩa đế quốc."], a: 0 },
+      { id: 13, q: "Phương thức cai trị phổ biến của các nước phương Tây ở Đông Nam Á là gì?", o: ["Đầu tư vốn.", "Quân sự hóa bộ máy nhà nước.", "Chia để trị.", "Bóc lột kinh tế."], a: 2 },
+      { id: 14, q: "Mục đích của các nước phương Tây khi thực hiện chính sách “chia để trị” ở các nước Đông Nam Á là gì?", o: ["Chia rẽ, làm suy yếu sức mạnh dân tộc.", "Dễ dàng đàn áp các cuộc đấu tranh.", "Phát triển kinh tế theo từng vùng, miền.", "Cột chặt kinh tế thuộc địa vào chính quốc."], a: 0 },
+      { id: 15, q: "Về chính trị, bên cạnh thực hiện chính sách chia để trị, các nước thực dân phương Tây còn chú trọng chính sách nào?", o: ["Đồng hóa dân tộc, truyền bá văn hóa chính quốc.", "Khai thác tối đa lợi ích kinh tế để phát triển chính quốc.", "Xây dựng và sử dụng lực lượng quân đội bản địa.", "Thực hiện tăng các loại thuế, bóc lột tối đa nhân dân."], a: 2 },
+      { id: 16, q: "Các nước phương Tây thực hiện chính sách xây dựng và phát triển quân đội bản địa nhằm mục đích gì?", o: ["Thiết lập thể chế chuyên chế quân sự ở thuộc địa.", "Bảo đảm an ninh các nước thuộc địa trước xâm lược.", "Bảo đảm cho công cuộc khai thác kinh tế ở thuộc địa.", "Bảo vệ bộ máy cai trị và đàn áp sự phản kháng của người dân thuộc địa."], a: 3 },
+      { id: 17, q: "Về kinh tế, các nước phương Tây thực hiện chính sách gì?", o: ["Bóc lột, khai thác.", "Chia để trị.", "Phát triển cụm công nghiệp.", "Đầu tư vốn."], a: 0 },
+      { id: 18, q: "Về văn hóa, các nước phương Tây thực hiện chính sách gì trong giáo dục?", o: ["Phát triển văn hóa bản địa.", "Cử học sinh giỏi du học.", "Thực hiện chính sách ngu dân.", "Chú trọng giáo dục."], a: 2 },
+      { id: 19, q: "Một trong những hậu quả từ chính sách cai trị về văn hóa – xã hội của thực dân Pháp ở Việt Nam đầu thế kỉ XX là", o: ["kinh tế phát triển cân đối.", "cơ sở hạ tầng phát triển.", "tỉ lệ dân số không biết chữ cao.", "nông dân sở hữu nhiều ruộng đất."], a: 2 },
+      { id: 20, q: "Về văn hóa – xã hội, để dễ dàng cai trị nhân dân Đông Nam Á, thực dân phương Tây dùng công cụ gì?", o: ["Sử dụng rượu, thuốc phiện.", "Sử dụng công nghệ cao.", "Sử dụng AI.", "Sử dụng robot."], a: 0 },
+      { id: 21, q: "Ai là người mở đầu quá trình cải cách ở Xiêm từ năm 1851?", o: ["Rama V.", "Rama IV.", "Rama VI.", "Rama VII."], a: 1 },
+      { id: 22, q: "Năm 1868, ai là người đã tiến hành hàng loạt cải cách quan trọng cho Vương quốc Xiêm?", o: ["Rama V.", "Rama IV.", "Rama VI.", "Rama VII."], a: 0 },
+      { id: 23, q: "Vào giữa thế kỉ XIX, Vương quốc Xiêm đứng trước hoàn cảnh nào?", o: ["Đất nước phát triển mạnh mẽ theo con đường tư bản chủ nghĩa.", "Sự đe dọa xâm lược của các nước thực dân phương Tây.", "Chế độ phong kiến bước vào thời kì phát triển thịnh đạt.", "Tiến hành các cuộc chiến tranh mở rộng lãnh thổ."], a: 1 },
+      { id: 24, q: "Đâu không phải là nội dung cải cách của vua Rama V từ năm 1868?", o: ["Kinh tế.", "Giáo dục.", "Ngoại giao.", "Y tế."], a: 3 },
+      { id: 25, q: "Biện pháp nào về ngoại giao đã giúp Xiêm bảo vệ nền độc lập của nước mình?", o: ["Thi hành chính sách liên minh chặt chẽ với Mỹ.", "Cắt một số vùng lãnh thổ phụ thuộc vào Xiêm cho Anh, Pháp.", "Tiến hành cuộc chiến tranh vũ trang chống xâm lược.", "Cải cách bộ máy hành chính theo mô hình phương Tây."], a: 1 },
+      { id: 26, q: "Trong công cuộc cải cách, Chính phủ Xiêm đã thực hiện chính sách nào về kinh tế?", o: ["Khuyến khích đầu tư vào các ngành công nghiệp, đường sắt...", "Công bố chương trình giáo dục đầu tiên ở Xiêm.", "Cắt một số vùng lãnh thổ thuộc ảnh hưởng của Xiêm.", "Tiến hành cải cách hành chính theo mô hình phương Tây."], a: 0 },
+      { id: 27, q: "Lĩnh vực nào được đặc biệt chú trọng trong công cuộc cải cách ở Xiêm?", o: ["Kinh tế.", "Hành chính.", "Giáo dục.", "Ngoại giao."], a: 3 },
+      { id: 28, q: "Trong công cuộc cải cách ở Xiêm từ năm 1868, Chính phủ Xiêm đã thực hiện chính sách nào đối với nông nghiệp?", o: ["Khuyến khích đầu tư vào các ngành công nghiệp, đường sắt.", "Công bố chương trình giáo dục đầu tiên ở Xiêm.", "Cắt một số vùng lãnh thổ thuộc ảnh hưởng của Xiêm.", "Áp dụng biện pháp miễn trừ và giảm thuế nông nghiệp."], a: 3 },
+      { id: 29, q: "Năm 1868, vua Rama V đã thực hiện chính sách gì đối với Xiêm?", o: ["Phát động chiến tranh với Anh.", "Tiến hành hàng loạt cải cách quan trọng.", "Kêu gọi nhân dân đứng lên kháng chiến chống Mỹ.", "Tiến hành cuộc chiến tranh xâm lược Campuchia."], a: 1 },
+      { id: 30, q: "Trong công cuộc cải cách, Chính phủ Xiêm đã thực hiện chính sách nào đối với giáo dục?", o: ["Khuyến khích đầu tư vào các ngành công nghiệp, đường sắt.", "Công bố chương trình giáo dục đầu tiên ở Xiêm.", "Cắt một số vùng lãnh thổ thuộc ảnh hưởng của Xiêm.", "Áp dụng biện pháp miễn trừ và giảm thuế nông nghiệp."], a: 1 },
+      { id: 31, q: "Đâu không phải là thủ đoạn thực dân phương Tây thực hiện để hoàn thành quá trình xâm lược các nước Đông Nam Á hải đảo?", o: ["Buôn bán.", "Xâm nhập thị trường.", "Cải cách.", "Chiến tranh xâm lược."], a: 2 },
+      { id: 32, q: "Đâu không phải là nguyên nhân Đông Nam Á hải đảo là đối tượng đầu tiên thu hút sự chú ý của thực dân phương Tây?", o: ["Nguồn nhân công lớn.", "Giàu tài nguyên.", "Giàu hương liệu.", "Hàng hóa phong phú."], a: 0 },
+      { id: 33, q: "Một trong các nguyên nhân chủ quan để các nước phương Tây tiến hành xâm lược các nước Đông Nam Á là", o: ["chế độ phong kiến suy yếu, khủng hoảng.", "chính sách bành trướng thuộc địa của các nước thực dân.", "nhu cầu về nguyên liệu của các nước thực dân.", "sự phát triển mạnh mẽ của chủ nghĩa đế quốc."], a: 0 },
+      { id: 34, q: "Đâu không phải là một trong các nguyên nhân chủ quan để các nước phương Tây tiến hành xâm lược các nước Đông Nam Á là", o: ["chế độ phong kiến bước vào khủng hoảng, suy yếu.", "các cuộc nổi dậy của nhân dân chống chế độ phong kiến.", "tình hình chính trị, kinh tế, xã hội có biểu hiện suy thoái.", "chính sách bành trướng thuộc địa của các nước thực dân."], a: 3 },
+      { id: 35, q: "Yếu tố khách quan giúp Xiêm không bị biến thành thuộc địa như các nước khác trong khu vực Đông Nam Á vào cuối thế kỉ XIX là", o: ["Xiêm thực hiện chính sách ngoại giao mềm dẻo.", "Xiêm cắt vùng đệm cho các nước đế quốc.", "Xiêm trở thành “vùng đệm” của Hà Lan và Pháp.", "Xiêm trở thành “vùng đệm” của Anh và Pháp."], a: 3 },
+      { id: 36, q: "Thực dân phương Tây thực hiện chính sách cai trị về kinh tế nhằm kìm hãm người dân thuộc địa trong tình trạng nào?", o: ["Lạc hậu, nghèo đói.", "Người dân chỉ có thể làm thuê.", "Chỉ trồng được cây nông nghiệp.", "Nạn đói kéo dài liên miên."], a: 0 },
+      { id: 37, q: "Mục đích của chính sách cai trị về văn hóa- xã hội của các nước phương Tây ở các nước Đông Nam Á là gì?", o: ["Cột chặt kinh tế thuộc địa vào kinh tế chính quốc.", "Làm nhụt ý chí chiến đấu của các dân tộc bản địa.", "Xây dựng thuộc địa thành một phần kinh tế phát triển của chính quốc.", "Làm xói mòn giá trị truyền thống của các quốc gia Đông Nam Á."], a: 1 },
+      { id: 38, q: "Những sản vật đặc trưng nào của các nước Đông Nam Á đã được các nước thực dân phương Tây khai thác từ sớm?", o: ["Thóc, khoai, sắn.", "Khoáng sản, dầu mỏ.", "Cao su, chè, cà phê, lúa gạo.", "Gỗ, thóc, động vật quý hiếm."], a: 2 },
+      { id: 39, q: "Chính sách khai thác bóc lột về kinh tế của các nước phương Tây nhằm mục đích nào dưới đây?", o: ["Phát triển kinh tế thuộc địa không đồng đều.", "Biến Đông Nam Á thành thị trường cạnh tranh với đối thủ.", "Biến Đông Nam Á thành nơi cung cấp nguyên liệu và thị trường tiêu thụ hàng hóa.", "Xây dựng Đông Nam Á thành thành trì kinh tế vững chắc ở châu Á."], a: 2 },
+      { id: 40, q: "Quá trình xâm lược của thực dân phương Tây vào khu vực Đông Nam Á diễn ra trong bối cảnh xã hội như thế nào?", o: ["Xã hội phong kiến rơi khủng hoảng, suy thoái.", "Xã hội phong kiến ổn định và phát triển.", "Mâu thuẫn giữa tư sản và vô sản ngày càng gay gắt.", "Xã hội hỗn loạn do các cuộc chiến tranh."], a: 0 },
+      { id: 41, q: "Những cải cách của Rama V ở Xiêm được tiến hành theo mô hình của", o: ["Nhật Bản.", "Trung Quốc.", "phương Tây.", "Ấn Độ."], a: 2 },
+      { id: 42, q: "Công cuộc cải cách ở Xiêm năm 1868 đã có ý nghĩa gì đối với sự phát triển của Vương quốc Xiêm?", o: ["Thúc đẩy nền kinh tế tư bản chủ nghĩa phát triển.", "Giúp Xiêm trở thành nước đế quốc duy nhất ở châu Á.", "Lật đổ hoàn toàn chế độ phong kiến.", "Xiêm trở thành một trong ba trung tâm kinh tế của thế giới."], a: 0 },
+      { id: 43, q: "Quá trình xâm lược của thực dân phương Tây vào khu vực Đông Nam Á diễn ra trong bối cảnh tình hình kinh tế như thế nào?", o: ["Kinh tế rơi vào khủng hoảng, suy thoái.", "Kinh tế ổn định và phát triển.", "Kinh tế tư bản chủ nghĩa phát triển mạnh.", "Kinh tế công thương nghiệp phát triển mạnh."], a: 0 },
+      { id: 44, q: "Đâu không phải là ý nghĩa của công cuộc cải cách ở Xiêm vào cuối thế kỉ XIX?", o: ["Thúc đẩy sản xuất phát triển.", "Giữ vững nền độc lập và chủ quyền.", "Đưa đất nước phát triển theo con đường tư bản chủ nghĩa.", "Giúp Xiêm trở thành nước đế quốc duy nhất ở châu Á."], a: 3 },
+      { id: 45, q: "Vì sao Xiêm là nước duy nhất ở Đông Nam Á không trở thành thuộc địa của các nước thực dân phương Tây?", o: ["Vì Xiêm không bị các nước phương Tây nhòm ngó.", "Vì Xiêm đã là một nước đế quốc hùng mạnh.", "Vì Xiêm tiến hành công cuộc cải cách đất nước thành công.", "Vì Xiêm đã tổ chức kháng chiến chống Anh, Pháp thành công."], a: 2 },
+      { id: 46, q: "Nhiệm vụ lịch sử gì đặt ra đối với các dân tộc Đông Nam Á trước cuộc xâm lược của thực dân phương Tây?", o: ["Chính sách ngoại giao khôn khéo, mở rộng quan hệ thương mại.", "Dựa trên cơ sở nhà nước phong kiến, tổ chức kháng chiến.", "Tiếp tục duy trì chế độ chính trị cũ, hợp tác với thực dân.", "Cải cách kinh tế, chính trị - xã hội, đoàn kết dân tộc, đứng lên đấu tranh bảo vệ độc lập."], a: 3 },
+      { id: 47, q: "Điểm chung trong chính sách cai trị về chính trị của các nước phương Tây ở các nước Đông Nam Á là gì?", o: ["Tiến hành khai thác tối đa nguồn lực kinh tế.", "Bóc lột triệt để nông nghiệp, cướp bóc ruộng đất.", "Các thế lực phong kiến vẫn được duy trì như một công cụ để thi hành chính sách cai trị.", "Thực hiện chuyên chính quân sự, đàn áp đấu tranh."], a: 2 },
+      { id: 48, q: "Chính sách nào sau đây được đánh giá là sự mềm dẻo về sách lược của Xiêm trong hoạt động ngoại giao?", o: ["Vừa lợi dụng mâu thuẫn Anh – Pháp, vừa cải cách giáo dục.", "Vừa lợi dụng vị trí “nước đệm”, vừa cắt nhượng một số vùng đất phụ thuộc.", "Vừa lợi dụng vị trí “nước đệm”, vừa kí kết hiệp ước với Anh, Pháp.", "Vừa lợi dụng vị trí “nước đệm” vừa phát huy nguồn lực đất nước."], a: 1 },
+      { id: 49, q: "Sự khủng hoảng, suy thoái về chính trị, kinh tế, xã hội của chế độ phong kiến các nước Đông Nam Á được biểu hiện qua", o: ["nhiều cuộc nổi dậy chống lại chế độ phong kiến.", "kinh tế tư bản chủ nghĩa bị kìm hãm, chèn ép.", "cuộc đấu tranh giữa tư sản và vô sản ngày càng gay gắt.", "nhiều cuộc chiến tranh xâm lược diễn ra."], a: 0 },
+      { id: 50, q: "Đối tượng đầu tiên thu hút sự chú ý của thực dân phương Tây khi xâm lược các nước Đông Nam Á là", o: ["Đông Nam Á hải đảo.", "Đông Nam Á lục địa.", "Bán đảo Đông Dương.", "Bán đảo Indonesia."], a: 0 },
+      { id: 51, q: "Nguyên nhân dẫn đến các nước Đông Nam Á hải đảo trở thành đối tượng đầu tiên bị chủ nghĩa thực dân phương Tây xâm lược là", o: ["giàu tài nguyên, có nguồn nguyên liệu và hàng hóa phong phú.", "chế độ phong kiến rơi vào khủng hoảng, suy thoái.", "chiến tranh thường xuyên diễn ra, chính trị không ổn định.", "có nền quân sự yếu nên dễ dàng bị đánh bại."], a: 0 },
+      { id: 52, q: "Điểm khác biệt về việc thực hiện chủ trương phát triển đất nước giữa Xiêm và Việt Nam cuối thế kỉ XIX là gì?", o: ["Các sĩ phu tân học là người đề xướng cải cách.", "Các đề xướng cải cách chưa hệ thống, chưa toàn diện.", "Đóng cửa, bế quan tỏa cảng với các nước phương Tây.", "Tiến hành cải cách theo khuôn mẫu các nước phương Tây."], a: 3 },
+      { id: 53, q: "Vì sao cải cách của vua Ra-ma V được coi là cuộc cách mạng tư sản không triệt để?", o: ["Do giai cấp phong kiến tiến hành không có thực quyền.", "Xiêm vẫn lệ thuộc kinh tế, chính trị vào Anh, Pháp.", "Không xóa bỏ phong kiến, không giải quyết quyền lợi cho nông dân.", "Diễn ra dưới hình thức một cuộc cải cách."], a: 2 },
+      { id: 54, q: "Điểm giống nhau cơ bản giữa Duy tân Minh Trị (Nhật Bản) và cuộc cải cách của vua Rama V (Xiêm) là gì?", o: ["Đều là các cuộc cách mạng vô sản.", "Đều là các cuộc cách mạng tư sản.", "Đều là các cuộc cách mạng tư sản không triệt để.", "Đều là các cuộc vận động cải cách do giai cấp tư sản tiến hành."], a: 2 },
+      { id: 55, q: "Đến cuối thế kỉ XIX, ba nước Đông Dương (Việt Nam, Lào, Cam-pu-chia) đã trở thành thuộc địa của", o: ["Thực dân Pháp.", "Thực dân Anh.", "Thực dân Hà Lan.", "Thực dân Tây Ban Nha."], a: 0 },
+      { id: 56, q: "Thực dân phương Tây đã thực hiện chính sách cai trị về chính trị ở các nước Đông Nam Á bằng hình thức nào?", o: ["nhiều hình thức khác nhau.", "trực tiếp nắm mọi quyền hành.", "bảo hộ chính quyền phong kiến.", "thúc đẩy dân chủ ở thuộc địa."], a: 0 },
+      { id: 57, q: "Về chính trị, sau khi thiết lập nền thống trị ở Đông Nam Á, thực dân phương Tây đã", o: ["duy trì thế lực phong kiến ở địa phương.", "sử dụng giai cấp tư sản làm tay sai.", "sử dụng chế độ quân chủ lập hiến.", "đưa giai cấp vô sản lên nắm quyền."], a: 0 },
+      { id: 58, q: "Lực lượng nào sau đây được thực dân phương Tây sử dụng để bảo vệ bộ máy cai trị và đàn áp sự phản kháng của nhân dân thuộc địa?", o: ["Lực lượng quân đội người bản địa.", "Lực lượng quân đội chính quy của thực dân.", "Lực lượng lính đánh thuê của các nước khác.", "Lực lượng khủng bố được thực dân đào tạo."], a: 0 },
+      { id: 59, q: "Chính sách cai trị trên lĩnh vực chính trị của thực dân phương Tây ở các nước Đông Nam Á là", o: ["tiêu diệt các thế lực phong kiến địa phương để thâu tóm quyền hành.", "để cho người bản xứ nắm các chức vụ chủ chốt trong bộ máy cai trị.", "đàn áp các cuộc đấu tranh yêu nước của nhân dân Đông Nam Á.", "không cho phép người bản xứ tham gia vào bộ máy hành chính."], a: 2 },
+      { id: 60, q: "Về kinh tế, sau khi thiết lập nền thống trị ở Đông Nam Á, thực dân phương Tây đã thực hiện các chính sách nhằm biến những nước này thành", o: ["nơi cung cấp nguyên liệu cho chính quốc.", "những trung tâm sản xuất lớn trên thế giới.", "những nước có nền kinh tế nông nghiệp phát triển.", "những nước có nền kinh tế thương nghiệp phát triển."], a: 0 },
+      { id: 61, q: "Về kinh tế, sau khi thiết lập nền thống trị ở Đông Nam Á, thực dân phương Tây đã thực hiện các chính sách bóc lột, khai thác nhằm", o: ["phục vụ lợi ích cho chính quốc.", "tạo điều kiện cho kinh tế thuộc địa phát triển.", "phát triển hài hòa các ngành kinh tế ở chính quốc.", "phát triển kinh tế tư bản chủ nghĩa ở thuộc địa."], a: 0 },
+      { id: 62, q: "Về văn hóa – xã hội, sau khi thiết lập nền thống trị ở Đông Nam Á, thực dân phương Tây đã thực hiện chính sách", o: ["thúc đẩy kinh tế các nước thuộc địa phát triển.", "kìm hãm người dân thuộc địa trong tình trạng lạc hậu.", "chú trọng phát triển hệ thống giao thông vận tải.", "thực hiện các chính sách nhằm nâng cao mức sống người dân."], a: 1 },
+      { id: 63, q: "Về văn hóa – xã hội, sau khi thiết lập nền thống trị ở Đông Nam Á, thực dân phương Tây đã thực hiện các chính sách", o: ["mở lớp dạy học, du nhập văn hóa phương Tây.", "chính sách “ngu dân”, áp bức văn hóa.", "phát triển giáo dục, hòa hợp về văn hóa.", "thực hiện cải cách nâng cao dân trí."], a: 1 },
+      { id: 64, q: "Sau khi lên nắm chính quyền 1851, vua Ra-ma IV đã thực hiện chính sách", o: ["đóng cửa, cấm mọi hoạt động giao thương.", "cải cách, mở cửa buôn bán với bên ngoài.", "cấm truyền giáo trên phạm vi cả nước.", "chú trọng giao thương với Trung Quốc."], a: 1 },
+      { id: 65, q: "Về kinh tế, vua Ra-ma V đã thực hiện chính sách gì trong công nghiệp?", o: ["Khuyến khích đầu tư vào các ngành công nghiệp, đường sắt.", "Chú trọng đầu tư vào các ngành công nghiệp nhẹ.", "Hạn chế sự phát triển của các ngành công nghiệp.", "Nhà nước nắm độc quyền đầu tư vào công nghiệp."], a: 0 },
+      { id: 66, q: "Về kinh tế, vua Ra-ma V đã thực hiện chính sách gì trong nông nghiệp?", o: ["Miễn trừ và giảm thuế nông nghiệp.", "Tăng cường cướp đoạt ruộng đất.", "Đánh thuế nặng vào các sản phẩm nông nghiệp.", "Nhà nước nắm độc quyền về xuất khẩu nông sản."], a: 0 },
+      { id: 67, q: "Để xóa bỏ các hiệp ước bất bình đẳng đã ký, năm 1897 vua Ra-ma V đã công du đến", o: ["khu vực Mỹ La-tinh.", "các nước châu Phi.", "các nước Châu Âu.", "Trung Quốc."], a: 2 },
+      { id: 68, q: "Để bảo vệ nền độc lập của nước mình, vua Ra-ma V đã kí hiệp ước nhượng vùng lãnh thổ ở Lào và Campuchia cho", o: ["Tây Ban Nha.", "Anh.", "Pháp (1907).", "Trung Quốc."], a: 2 },
+      { id: 69, q: "Để bảo vệ nền độc lập của nước mình, vua Ra-ma V đã kí hiệp ước nhượng vùng lãnh thổ ở Mã Lai cho", o: ["Tây Ban Nha.", "Anh (1909).", "Pháp.", "Trung Quốc."], a: 1 },
+      { id: 70, q: "Dựa trên cơ sở nào mà Chính phủ Xiêm có thực lực để thực hiện đường lối ngoại giao mềm dẻo giữ vững nền độc lập và chủ quyền đất nước?", o: ["Những thành tựu đạt được từ công cuộc cải cách.", "Xây dựng và huấn luyện quân đội theo kiểu phương Tây.", "Do sự viện trợ từ bên ngoài, nhất là Anh và Pháp.", "Thường xuyên tiến hành các cuộc chiến tranh xâm lược."], a: 0 }
+    ];
+
+    // =========================================================
+    // 3. DỮ LIỆU 12 CÂU ĐÚNG / SAI (4 VĂN BẢN + 8 PDF)
+    // =========================================================
+    const TF_DATA = [
+      {
+        id: 1, source: 'Văn bản', title: 'Câu 1: Tình hình nước Nga Xô viết và các nước đồng minh năm 1922',
+        passage: '“Đến năm 1922, nước Nga Xô viết và các nước cộng hòa Xô viết đồng minh có sự phát triển không đồng đều về kinh tế, văn hóa, chính trị. Trong khi Nga là nước có nền kinh tế công nghiệp tương đối phát triển (nhờ thực hiện Chính sách Kinh tế mới), các nước khác vẫn trong tình trạng nông nghiệp lạc hậu. Các nước cộng hòa Xô viết cũng chưa có sự thống nhất về các chính sách phát triển kinh tế, văn hóa, giáo dục,… Điều đó đặt ra yêu cầu phải hợp tác, giúp đỡ lẫn nhau để cùng phát triển” (Lịch sử 11, Cánh diều, tr.21)',
+        items: [
+          { key: 'a', text: 'Các nước cộng hòa Xô viết đồng minh có nền kinh tế phát triển nhờ thực hiện Chính sách Kinh tế mới ở năm 1922.', ans: false },
+          { key: 'b', text: 'Sau năm 1917, nước Nga Xô viết và các nước cộng hòa Xô viết đồng minh đã liên minh đánh bại kẻ thù chung, bảo vệ thành quả của Cách mạng tháng Mười.', ans: true },
+          { key: 'c', text: 'Từ sự ra đời của nước Nga Xô viết cho thấy đoàn kết dân tộc và tôn trọng sự đa dạng văn hoá là nguyên tắc thiết yếu để xây dựng đất nước vững mạnh.', ans: true },
+          { key: 'd', text: 'Năm 1922, nước Nga Xô viết và các nước đồng minh phát triển đồng đều với nhau về kinh tế, văn hóa.', ans: false }
+        ]
+      },
+      {
+        id: 2, source: 'Văn bản', title: 'Câu 2: Chủ nghĩa xã hội ở châu Á sau Chiến tranh thế giới thứ hai',
+        passage: 'Thắng lợi của Hồng quân Liên Xô trong Chiến tranh thế giới thứ hai đã thúc đẩy phong trào giải phóng dân tộc ở châu Á phát triển mạnh mẽ. Một số nước châu Á như Trung Quốc, Việt Nam, Lào sau khi giành được độc lập đã đi theo con đường xây dựng chủ nghĩa xã hội. Sau khi Trung Quốc hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân, nước Cộng hòa Nhân dân Trung Hoa thành lập (1949) và lựa chọn con đường đi lên chủ nghĩa xã hội. Ở Việt Nam, cuộc kháng chiến chống thực dân Pháp thắng lợi năm 1954, miền Bắc được giải phóng và đi theo con đường xây dựng chủ nghĩa xã hội. Sau khi hoàn toàn giải phóng miền Nam (tháng 4/1975) và thực hiện thống nhất đất nước về mặt nhà nước (năm 1976), cả nước tiến lên xây dựng chủ nghĩa xã hội. Tháng 12/1975, sau khi hoàn thành cách mạng giải phóng đất nước, nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và đi theo con đường xây dựng chủ nghĩa xã hội.',
+        items: [
+          { key: 'a', text: 'Năm 1954, miền Bắc Việt Nam hoàn toàn giải phóng và cả nước tiến lên xây dựng chủ nghĩa xã hội.', ans: false },
+          { key: 'b', text: 'Sau năm 1976, Việt Nam khẳng định đi lên chủ nghĩa xã hội trên phạm vi cả nước là minh chứng cho thấy tinh thần tự chủ trong việc xây dựng và phát triển đất nước.', ans: true },
+          { key: 'c', text: 'Các nước châu Á đi theo con đường xây dựng chủ nghĩa xã hội đã đánh dấu sự mở rộng, tăng cường sức mạnh quân sự của chủ nghĩa xã hội trên phạm vi toàn cầu.', ans: false },
+          { key: 'd', text: 'Các nước ở châu Á như Việt Nam, Lào, Cu-ba, sau khi giành được độc lập đã đi theo con đường chủ nghĩa xã hội.', ans: false }
+        ]
+      },
+      {
+        id: 3, source: 'Văn bản', title: 'Câu 3: Kháng chiến chống phát xít ở Đông Âu (1944-1945)',
+        passage: '“Khi Chiến tranh nổ ra, các nước Đông Âu đã bị phát xít Đức, Italia xâm lược, chiếm đóng. Trong thời gian đó, đại bộ phận giai cấp tư sản và các đảng phái chính trị của chúng đã thoả hiệp, đầu hàng và làm tay sai cho bọn phát xít chống lại nhân dân. Một bộ phận khác sống lưu vong ở nước ngoài, dựa vào Anh, Mĩ để tập hợp lực lượng chống lại. Chỉ có các Đảng Cộng sản là kiên định đứng ra lãnh đạo cuộc kháng chiến chống phát xít. Khoảng trong năm 1944-1945, khi Hồng quân Liên Xô truy kích phát xít qua vùng Đông Âu, nhân dân và lực lượng vũ trang các nước này đã kịp thời nổi dậy phối hợp tiêu diệt bọn phát xít, khởi nghĩa giành chính quyền và lập các nhà nước dân chủ nhân dân”.',
+        items: [
+          { key: 'a', text: 'Từ năm 1944 – 1945, được sự giúp đỡ của Hồng quân Liên Xô nhân dân các nước Đông Âu đã khởi nghĩa giành chính quyền và lập nhà nước dân chủ nhân dân.', ans: true },
+          { key: 'b', text: 'Từ năm 1950 - đầu những năm 70 của thế kỉ XX, các nước Đông Âu bắt đầu xây dựng chủ nghĩa xã hội và trở thành trung tâm kinh tế tài chính thế giới.', ans: false },
+          { key: 'c', text: 'Với sự mở rộng và phát triển chủ nghĩa xã hội ở Đông Âu sau Chiến tranh thế giới thứ hai, chủ nghĩa xã hội đã phát triển trở thành hệ thống thế giới.', ans: true },
+          { key: 'd', text: 'Sau Chiến tranh thế giới thứ hai, các nước Đông Âu đã hoàn thành cuộc cách mạng dân chủ nhân dân.', ans: true }
+        ]
+      },
+      {
+        id: 4, source: 'Văn bản', title: 'Câu 4: Sự ra đời của Liên bang Xô viết',
+        passage: '“Sự ra đời của Liên bang Xô viết là một sự kiện quan trọng. Sức mạnh của Nhà nước Xô viết được củng cố và tăng cường. Đồng thời, đó là thắng lợi của chính sách dân tộc theo chủ nghĩa Lê-nin, của tình hữu nghị anh em giữa các dân tộc trong quốc gia công nông đầu tiên trên thế giới. Lần đầu tiên trong lịch sử, loài người tiến bộ đã được thấy một con đường giải phóng đúng đắn vấn đề dân tộc, đó là thủ tiêu mọi bất bình đẳng dân tộc và xây dựng một cộng đồng anh em giữa các dân tộc”. (Nguyễn Anh Thái, tr.46-47)',
+        items: [
+          { key: 'a', text: 'Liên bang Xô viết ra đời sau Chiến tranh thế giới thứ hai một sự kiện quan trọng trong lịch sử nhân loại.', ans: false },
+          { key: 'b', text: 'Sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là kết quả của cuộc cách mạng dân chủ tư sản đầu tiên trên thế giới, các nước liên kết cùng phát triển.', ans: false },
+          { key: 'c', text: 'Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô viết ra đời là thắng lợi của chính sách dân tộc theo chủ nghĩa Lê-nin, tình hữu nghị giữa các dân tộc.', ans: true },
+          { key: 'd', text: 'Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô viết ra đời dựa trên cơ sở tự nguyện, bình đẳng tạo khối liên kết chính trị, quân sự vững chắc bảo vệ chính quyền Xô viết.', ans: true }
+        ]
+      },
+      {
+        id: 5, source: 'PDF - Câu 1', title: 'Câu 5: Cách mạng Cu-ba năm 1959',
+        passage: 'Ngày 1-1-1959, cách mạng Cu-ba thành công, nhân dân và các chiến sĩ cách mạng yêu nước Cu-ba, dưới sự lãnh đạo của lãnh tụ Phi-đen Ca-xtơ-rô, đã lật đổ chế độ độc tài Ba-ti-xta, thiết lập Nhà nước công nông đầu tiên ở Tây bán cầu, đưa "hòn đảo tự do" bước vào kỷ nguyên mới, độc lập, tự do và tiến lên chủ nghĩa xã hội. Sự ra đời và tồn tại của Nhà nước Cu-ba xã hội chủ nghĩa đã cổ vũ, khích lệ các dân tộc bị áp bức trên thế giới đẩy mạnh cuộc đấu tranh giải phóng dân tộc. (Báo Nhân dân, 18/4/2021)',
+        items: [
+          { key: 'a', text: 'Thắng lợi của cách mạng Cu-ba là nhờ sự can thiệp trực tiếp của các nước xã hội chủ nghĩa khác trong đó có Việt Nam.', ans: false },
+          { key: 'b', text: 'Sự thành lập Nhà nước Cu-ba xã hội chủ nghĩa đã cổ vũ các phong trào giải phóng dân tộc trên thế giới.', ans: true },
+          { key: 'c', text: 'Thắng lợi cách mạng Cu-ba năm 1959 là kết quả của phong trào đấu tranh lâu dài, có tổ chức và lãnh đạo rõ ràng.', ans: true },
+          { key: 'd', text: 'Thành công của Cu-ba chứng minh rằng các nước nhỏ không thể thực hiện cách mạng xã hội chủ nghĩa nếu bị bao vây hoặc cấm vận.', ans: false }
+        ]
+      },
+      {
+        id: 6, source: 'PDF - Câu 2', title: 'Câu 6: Vai trò các lực lượng trong kháng chiến ở Đông Âu',
+        passage: '“Khi Chiến tranh nổ ra, các nước Đông Âu đã bị phát xít Đức, Italia xâm lược, chiếm đóng. Trong thời gian đó, đại bộ phận giai cấp tư sản và các đảng phái chính trị của chúng đã thoả hiệp, đầu hàng và làm tay sai cho bọn phát xít chống lại nhân dân. Một bộ phận khác sống lưu vong ở nước ngoài, dựa vào Anh, Mĩ để tập hợp lực lượng chống lại. Chỉ có các Đảng Cộng sản là kiên định đứng ra lãnh đạo cuộc kháng chiến chống phát xít. Khoảng trong năm 1944-1945, khi Hồng quân Liên Xô truy kích phát xít qua vùng Đông Âu, nhân dân và lực lượng vũ trang các nước này đã kịp thời nổi dậy phối hợp tiêu diệt bọn phát xít, khởi nghĩa giành chính quyền và lập các nhà nước dân chủ nhân dân”.',
+        items: [
+          { key: 'a', text: 'Sự phối hợp giữa Hồng quân Liên Xô và nhân dân Đông Âu vào năm 1944-1945 đã giúp tiêu diệt bọn phát xít và giành chính quyền.', ans: true },
+          { key: 'b', text: 'Khi Chiến tranh thế giới thứ hai nổ ra, đại bộ phận giai cấp tư sản và các đảng phái chính trị ở Đông Âu đã hợp tác với phát xít chống lại nhân dân.', ans: true },
+          { key: 'c', text: 'Phong trào kháng chiến chống phát xít ở Đông Âu chứng minh rằng giai cấp tư sản luôn đứng về phía nhân dân trong các cuộc cách mạng.', ans: false },
+          { key: 'd', text: 'Sự ra đời của hệ thống xã hội chủ nghĩa đã hạn chế sự độc quyền, độc đoán của chủ nghĩa đế quốc trong các vấn đề quốc tế, góp phần duy trì hòa bình và an ninh thế giới.', ans: true }
+        ]
+      },
+      {
+        id: 7, source: 'PDF - Câu 3', title: 'Câu 7: Hệ thống XHCN đầu thập niên 60 của thế kỉ XX',
+        passage: '“Đầu thập niên 60 của thế kỉ XX, hệ thống xã hội chủ nghĩa thế giới bao gồm 14 quốc gia ở châu Âu, châu Á và khu vực Mỹ La-tinh, chiếm khoảng 1/4 diện tích của Trái Đất (hơn 35 triệu km²), với khoảng 1,2 tỉ dân (chiếm 35% dân số thế giới). Về kinh tế, hệ thống này chiếm khoảng 30% giá trị tổng sản lượng công nghiệp toàn thế giới lúc bấy giờ. Hệ thống xã hội chủ nghĩa nói chung và Liên Xô nói riêng còn có ảnh hưởng quan trọng trong việc giải quyết các vấn đề quốc tế.” (Lịch sử 11, Cánh Diều, tr.25)',
+        items: [
+          { key: 'a', text: 'Đến đầu thập niên 60 của thế kỉ XX, hệ thống xã hội chủ nghĩa trên thế giới có tổng số 14 quốc gia với khoảng 1/3 dân số thế giới.', ans: true },
+          { key: 'b', text: 'Theo tư liệu, các nước trong hệ thống xã hội chủ nghĩa, đặc biệt là Liên Xô có vai trò quan trọng trong việc giải quyết những vấn đề quốc tế.', ans: true },
+          { key: 'c', text: 'Sự lớn mạnh của hệ thống xã hội chủ nghĩa trong những năm 60 của thế kỉ XX đã tạo điều kiện quốc tế thuận lợi giúp Việt Nam nhận được sự ủng hộ to lớn về tinh thần và vật lực trong cuộc kháng chiến chống Mỹ.', ans: true },
+          { key: 'd', text: 'Việc hệ thống xã hội chủ nghĩa chiếm 30% sản lượng công nghiệp thế giới cho thấy các nước xã hội chủ nghĩa vượt trội về kinh tế so với các nước tư bản chủ nghĩa trong cùng thời kì.', ans: false }
+        ]
+      },
+      {
+        id: 8, source: 'PDF - Câu 4', title: 'Câu 8: Đại hội XIX (2017) Đảng Cộng sản Trung Quốc',
+        passage: '“Đại hội XIX (2017), với việc xác lập tư tưởng chủ nghĩa xã hội đặc sắc Trung Quốc thời đại mới, Tập Cận Bình cũng tiếp tục khẳng định quan điểm: “kiên trì địa vị chủ thể của nhân dân,... thực hành tôn chỉ căn bản hết lòng hết sức phục vụ nhân dân, quán triệt đường lối quần chúng của Đảng trong toàn bộ hoạt động quản lý và điều hành đất nước, coi mong ước về cuộc sống tốt đẹp hơn của nhân dân là mục tiêu phấn đấu, dựa vào nhân dân để làm nên sự nghiệp lịch sử vĩ đại”.” (Tạp chí Lý luận chính trị, số 7-2021)',
+        items: [
+          { key: 'a', text: 'Đại hội XIX (2017) Đảng Cộng sản Trung Quốc đã khởi xướng công cuộc cải cách, mở cửa đất nước.', ans: false },
+          { key: 'b', text: 'Tư tưởng Đại hội XIX nhấn mạnh vai trò trung tâm phục vụ nhân dân trong xác lập tư tưởng chủ nghĩa xã hội đặc sắc Trung Quốc thời đại mới.', ans: true },
+          { key: 'c', text: 'Một trong những mục tiêu của việc xây dựng chủ nghĩa xã hội mang đặc sắc Trung Quốc là đưa Trung Quốc thành quốc gia giàu mạnh nhất trên thế giới.', ans: false },
+          { key: 'd', text: 'Bài học kinh nghiệm cho Việt Nam từ công cuộc cải cách Trung Quốc là phải dựa vào nhân dân trong hoạch định chính sách và phát triển kinh tế xã hội.', ans: true }
+        ]
+      },
+      {
+        id: 9, source: 'PDF - Câu 5', title: 'Câu 9: Thành tựu lớn nhất của phong trào cộng sản quốc tế',
+        passage: '“Thành tựu lớn nhất của phong trào cộng sản quốc tế là sự ra đời của hệ thống xã hội chủ nghĩa thế giới, làm thay đổi bộ mặt của hành tinh chúng ta. Từ những năm 1944-1945, đến 1949, một loạt nước dân chủ nhân dân ở châu Âu và châu Á xuất hiện, cùng với Liên Xô - nước xã hội chủ nghĩa đầu tiên trên thế giới – hình thành hệ thống xã hội chủ nghĩa trên thế giới... Sự ra đời và phát triển quan hệ xã hội chủ nghĩa trên thế giới với 1/4 diện tích trái đất và gần 1/3 dân số nhân loại với những tiềm lực thành tựu to lớn trong các lĩnh vực chính trị, kinh tế, văn hóa, giáo dục, khoa học – kĩ thuật sau chiến tranh là nhân tố quan trọng, có vai trò đặc biệt đối với sự phát triển tiến bộ của thế giới trong suốt mấy thập niên giữa thế kỉ XX.”',
+        items: [
+          { key: 'a', text: 'Sau Chiến tranh thế giới thứ hai, chủ nghĩa xã hội phát triển trở thành hệ thống thế giới, đối trọng với hệ thống tư bản chủ nghĩa.', ans: true },
+          { key: 'b', text: 'Sự phát triển của hệ thống xã hội chủ nghĩa giúp cân bằng lực lượng chính trị - quân sự trên thế giới, thúc đẩy phong trào giải phóng dân tộc và phong trào công nhân quốc tế.', ans: true },
+          { key: 'c', text: 'Từ 1944-1949, các nước dân chủ nhân dân ở châu Âu và châu Á ra đời chủ yếu nhờ vào sự giúp đỡ của Liên Xô.', ans: false },
+          { key: 'd', text: 'Sự ra đời và phát triển của chủ nghĩa xã hội là nhân tố quan trọng thúc đẩy sự tiến bộ của nhân loại sau năm 1945.', ans: true }
+        ]
+      },
+      {
+        id: 10, source: 'PDF - Câu 6', title: 'Câu 10: Cách mạng dân chủ nhân dân ở Đông Âu',
+        passage: '“Khi Chiến tranh nổ ra, các nước Đông Âu đã bị phát xít Đức, I-ta-li-a xâm lược, chiếm đóng. Trong thời gian đó, đại bộ phận giai cấp tư sản và các đảng phái chính trị của chúng đã thoả hiệp, đầu hàng và làm tay sai cho bọn phát xít chống lại nhân dân. Một bộ phận khác sống lưu vong ở nước ngoài, dựa vào Anh, Mỹ để tập hợp lực lượng chống lại. Chỉ có các đảng cộng sản là kiên định đứng ra lãnh đạo cuộc kháng chiến chống phát xít. Trong những năm 1944-1945, khi Hồng quân Liên Xô truy kích phát xít qua vùng Đông Âu, nhân dân và lực lượng vũ trang các nước này đã kịp thời nổi dậy phối hợp tiêu diệt bọn phát xít, khởi nghĩa giành chính quyền và lập các nhà nước dân chủ nhân dân”.',
+        items: [
+          { key: 'a', text: 'Sự ra đời của các nhà nước dân chủ nhân dân ở Đông Âu đã đưa chủ nghĩa xã hội thành một hệ thống trên thế giới và trở thành chỗ dựa cho phong trào cách mạng thế giới.', ans: true },
+          { key: 'b', text: 'Trước những thất bại về quân sự của các nước phát xít ở mặt trận châu Âu, cùng với sự giúp đỡ của Hồng quân Liên Xô, nhân dân một số nước Đông Âu đã đứng lên khởi nghĩa và giành được chính quyền.', ans: true },
+          { key: 'c', text: 'Ngay từ khi Chiến tranh thế giới thứ hai bùng nổ, các lực lượng chính trị ở Đông Âu đã đoàn kết một lòng với lực lượng Đồng minh trong cuộc đấu tranh chống phát xít.', ans: false },
+          { key: 'd', text: 'Theo tư liệu, các nước Đông Âu bị phát xít Đức, I-ta-li-a chiếm đóng trong Chiến tranh thế giới thứ hai (1939-1945).', ans: true }
+        ]
+      },
+      {
+        id: 11, source: 'PDF - Câu 7', title: 'Câu 11: Xây dựng CNXH ở Đông Âu (1950 - đầu thập niên 70)',
+        passage: '“Khi Chiến tranh nổ ra, các nước Đông Âu đã bị phát xít Đức, Italia xâm lược, chiếm đóng... Khoảng trong năm 1944-1945, khi Hồng quân Liên Xô truy kích phát xít qua vùng Đông Âu, nhân dân và lực lượng vũ trang các nước này đã kịp thời nổi dậy phối hợp tiêu diệt bọn phát xít, khởi nghĩa giành chính quyền và lập các nhà nước dân chủ nhân dân”. (Đỗ Thanh Bình, Quyển 1, tr.93-94)',
+        items: [
+          { key: 'a', text: 'Từ năm 1950 - đầu những năm 70 của thế kỉ XX, các nước Đông Âu bắt đầu xây dựng chủ nghĩa xã hội và trở thành trung tâm kinh tế tài chính thế giới.', ans: false },
+          { key: 'b', text: 'Với sự mở rộng và phát triển chủ nghĩa xã hội ở Đông Âu, sau Chiến tranh thế giới thứ hai, chủ nghĩa xã hội đã phát triển trở thành hệ thống thế giới.', ans: true },
+          { key: 'c', text: 'Từ năm 1944-1945 được sự giúp đỡ của Hồng quân Liên Xô, nhân dân các nước Đông Âu đã khởi nghĩa giành chính quyền và lập nhà nước dân chủ nhân dân.', ans: true },
+          { key: 'd', text: 'Sau Chiến tranh thế giới thứ hai, các nước Đông Âu đã hoàn thành cuộc cách mạng dân chủ nhân dân.', ans: true }
+        ]
+      },
+      {
+        id: 12, source: 'PDF - Câu 8', title: 'Câu 12: Mở rộng CNXH sang châu Á sau CTTG thứ hai',
+        passage: 'Thắng lợi của Hồng quân Liên Xô trong Chiến tranh thế giới thứ hai đã thúc đẩy phong trào giải phóng dân tộc ở châu Á phát triển mạnh mẽ. Một số nước châu Á như Trung Quốc, Việt Nam, Lào sau khi giành được độc lập đã đi theo con đường xây dựng chủ nghĩa xã hội. Sau khi Trung Quốc hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân, nước Cộng hòa Nhân dân Trung Hoa thành lập (1949)... Tháng 12/1975, sau khi hoàn thành cách mạng giải phóng đất nước, nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và đi theo con đường xây dựng chủ nghĩa xã hội.',
+        items: [
+          { key: 'a', text: 'Chủ nghĩa xã hội từ phạm vi một nước đã trở thành một hệ thống thế giới, các nước xã hội chủ nghĩa ngày càng phát triển và lớn mạnh, nâng cao vị thế uy tín trên thế giới.', ans: true },
+          { key: 'b', text: 'Ở Việt Nam năm 1954, miền Bắc được giải phóng và cả nước tiến lên xây dựng chủ nghĩa xã hội.', ans: false },
+          { key: 'c', text: 'Các nước châu Á đi theo con đường xây dựng chủ nghĩa xã hội đã đánh dấu sự mở rộng, tăng cường sức mạnh của chủ nghĩa xã hội trên phạm vi toàn cầu.', ans: true },
+          { key: 'd', text: 'Các nước ở châu Á như Việt Nam, Lào, Cu-ba, sau khi giành được độc lập đã đi theo con đường chủ nghĩa xã hội.', ans: false }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // UTILITIES
+    // =========================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightKeywords(text, kws) {
+      if (!kws || !kws.length) return text;
+      const re = new RegExp(`(${kws.map(escapeRegex).join('|')})`, 'gi');
+      return text.replace(re, '<mark class="kw">$1</mark>');
+    }
+
+    function formatTime(secs) {
+      const m = String(Math.floor(secs / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // =========================================================
+    // TAB SWITCHING
+    // =========================================================
+    let examInitialized = false;
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-slate-600', 'hover:bg-slate-100');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+
+        ['essay', 'mcq', 'tf', 'exam'].forEach((id) => {
+          document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+        });
+
+        if (target === 'exam' && !examInitialized) {
+          generateNewExam();
+        }
+      });
+    });
+
+    // =========================================================
+    // TAB 1: TỔNG HỢP TỰ LUẬN
+    // =========================================================
+    let essayMem = {};
+    try { essayMem = JSON.parse(localStorage.getItem('ls11_mem') || '{}'); } catch {}
+    const totalEssayPoints = 15;
+
+    function renderEssay(query = '') {
+      const q = query.trim().toLowerCase();
+      const container = document.getElementById('essay-container');
+      let html = '';
+
+      ESSAY_DATA.forEach((chap) => {
+        let secHtml = '';
+        chap.sections.forEach((sec) => {
+          const pts = sec.points.filter((p) => !q || p.label.toLowerCase().includes(q) || p.text.toLowerCase().includes(q));
+          if (!pts.length) return;
+          secHtml += `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-3.5 bg-indigo-50/70 border-b border-slate-200 font-bold text-indigo-900 text-sm sm:text-base">
+                ${sec.heading}
+              </div>
+              <div class="p-4 sm:p-5 space-y-3">
+                ${pts.map((p) => {
+                  const done = !!essayMem[p.id];
+                  return `
+                    <div class="p-3.5 sm:p-4 rounded-xl border transition-all flex items-start justify-between gap-3 ${
+                      done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50/80 border-slate-200'
+                    }">
+                      <div class="text-sm sm:text-base leading-relaxed text-slate-700">
+                        <span class="font-bold text-indigo-700">${p.label}:</span>
+                        ${highlightKeywords(p.text, p.kw)}
+                      </div>
+                      <button onclick="toggleEssayMem('${p.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                        done
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-white text-slate-600 border-slate-300 hover:bg-indigo-50 hover:text-indigo-700'
+                      }">
+                        ${done ? 'Đã thuộc' : 'Chưa thuộc'}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+        if (secHtml) {
+          html += `<div class="space-y-4"><h2 class="text-lg sm:text-xl font-bold text-slate-900">${chap.title}</h2>${secHtml}</div>`;
+        }
+      });
+
+      container.innerHTML = html || `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Không tìm thấy nội dung phù hợp với từ khóa "${query}".</div>`;
+      const doneCount = Object.values(essayMem).filter(Boolean).length;
+      document.getElementById('essay-progress-text').textContent = `Đã thuộc: ${doneCount} / ${totalEssayPoints} ý`;
+      document.getElementById('essay-progress-bar').style.width = `${Math.round((doneCount / totalEssayPoints) * 100)}%`;
+    }
+
+    window.toggleEssayMem = function (id) {
+      essayMem[id] = !essayMem[id];
+      try { localStorage.setItem('ls11_mem', JSON.stringify(essayMem)); } catch {}
+      renderEssay(document.getElementById('essay-search').value);
+    };
+
+    document.getElementById('essay-search').addEventListener('input', (e) => renderEssay(e.target.value));
+    document.getElementById('essay-reset-btn').addEventListener('click', () => {
+      essayMem = {};
+      try { localStorage.removeItem('ls11_mem'); } catch {}
+      renderEssay(document.getElementById('essay-search').value);
+    });
+
+    // =========================================================
+    // TAB 2: TRẮC NGHIỆM (70 CÂU)
+    // =========================================================
+    let mcqAns = {};
+    let mcqFilter = 'all';
+
+    function renderMcq() {
+      const container = document.getElementById('mcq-container');
+      let done = 0, correct = 0, wrong = 0;
+      MCQ_DATA.forEach((q) => {
+        if (mcqAns[q.id] !== undefined) {
+          done++;
+          if (mcqAns[q.id] === q.a) correct++;
+          else wrong++;
+        }
+      });
+      document.getElementById('mcq-done-count').textContent = done;
+      document.getElementById('mcq-correct-count').textContent = correct;
+      document.getElementById('mcq-wrong-count').textContent = wrong;
+
+      const list = MCQ_DATA.filter((q) => {
+        if (mcqFilter === 'unanswered') return mcqAns[q.id] === undefined;
+        if (mcqFilter === 'wrong') return mcqAns[q.id] !== undefined && mcqAns[q.id] !== q.a;
+        return true;
+      });
+
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Không có câu hỏi nào trong mục lọc này.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((q) => {
+        const chosen = mcqAns[q.id];
+        const answered = chosen !== undefined;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+            <p class="font-semibold text-sm sm:text-base text-slate-800">
+              <span class="text-indigo-600 font-bold mr-1">Câu ${q.id}.</span> ${q.q}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.o.map((opt, idx) => {
+                const letter = ['A', 'B', 'C', 'D'][idx];
+                let cls = 'bg-slate-50 border-slate-200 hover:border-indigo-400 text-slate-700';
+                if (answered) {
+                  if (idx === q.a) cls = 'bg-emerald-50 border-emerald-500 text-emerald-800 font-semibold';
+                  else if (idx === chosen && chosen !== q.a) cls = 'bg-rose-50 border-rose-500 text-rose-800 font-semibold';
+                }
+                return `
+                  <button onclick="selectMcq(${q.id}, ${idx})" class="p-3 rounded-xl border text-left text-sm transition flex items-start gap-2 ${cls}">
+                    <span class="font-bold shrink-0">${letter}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.selectMcq = function (id, idx) {
+      mcqAns[id] = idx;
+      renderMcq();
+    };
+
+    document.querySelectorAll('.mcq-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mcqFilter = btn.dataset.filter;
+        document.querySelectorAll('.mcq-filter-btn').forEach((b) => {
+          b.className = 'mcq-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        });
+        btn.className = 'mcq-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white';
+        renderMcq();
+      });
+    });
+
+    document.getElementById('mcq-retry-btn').addEventListener('click', () => {
+      mcqAns = {};
+      renderMcq();
+    });
+
+    // =========================================================
+    // TAB 3: ĐÚNG / SAI (12 CÂU)
+    // =========================================================
+    let tfAns = {};
+    let tfChecked = {};
+
+    function renderTf() {
+      const container = document.getElementById('tf-container');
+      container.innerHTML = TF_DATA.map((q) => {
+        const isChecked = !!tfChecked[q.id];
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${q.source}</span>
+                <h3 class="font-bold text-sm sm:text-base text-slate-900">${q.title}</h3>
+              </div>
+              <button onclick="checkTf(${q.id})" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                ${isChecked ? 'Đã kiểm tra' : 'Kiểm tra đáp án'}
+              </button>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-indigo-500 text-sm leading-relaxed text-slate-700 italic">
+              ${q.passage}
+            </div>
+            <div class="space-y-2.5">
+              ${q.items.map((it) => {
+                const k = `${q.id}-${it.key}`;
+                const val = tfAns[k];
+                let boxCls = 'bg-slate-50 border-slate-200';
+                if (isChecked) {
+                  boxCls = val === it.ans ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400';
+                }
+                return `
+                  <div class="p-3 rounded-xl border transition ${boxCls} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-sm text-slate-800 flex-1">
+                      <span class="font-bold uppercase mr-1">${it.key})</span> ${it.text}
+                      ${isChecked ? `<div class="text-xs font-bold mt-1 ${val === it.ans ? 'text-emerald-700' : 'text-rose-700'}">Đáp án đúng: ${it.ans ? 'Đúng (T)' : 'Sai (F)'}</div>` : ''}
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                      <button onclick="setTf('${k}', true)" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                        val === true ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                      }">T (Đúng)</button>
+                      <button onclick="setTf('${k}', false)" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                        val === false ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                      }">F (Sai)</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.setTf = function (k, val) {
+      tfAns[k] = val;
+      renderTf();
+    };
+    window.checkTf = function (id) {
+      tfChecked[id] = true;
+      renderTf();
+    };
+    document.getElementById('tf-check-all-btn').addEventListener('click', () => {
+      TF_DATA.forEach((q) => { tfChecked[q.id] = true; });
+      renderTf();
+    });
+    document.getElementById('tf-reset-all-btn').addEventListener('click', () => {
+      tfAns = {};
+      tfChecked = {};
+      renderTf();
+    });
+
+    // =========================================================
+    // TAB 4: LUYỆN ĐỀ NGẪU NHIÊN (20 MCQ + 3 Đ/S)
+    // =========================================================
+    let examMcqs = [], examTfs = [];
+    let examMcqAns = {}, examTfAns = {};
+    let examSubmitted = false;
+    let examTimeLeft = 30 * 60;
+    let examInterval = null;
+
+    function generateNewExam() {
+      examInitialized = true;
+      examMcqs = shuffle(MCQ_DATA).slice(0, 20);
+      examTfs = shuffle(TF_DATA).slice(0, 3);
+      examMcqAns = {};
+      examTfAns = {};
+      examSubmitted = false;
+      examTimeLeft = 30 * 60;
+
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      document.getElementById('exam-result-banner').classList.remove('flex');
+      document.getElementById('exam-submit-btn').classList.remove('hidden');
+
+      if (examInterval) clearInterval(examInterval);
+      document.getElementById('exam-timer').textContent = formatTime(examTimeLeft);
+      examInterval = setInterval(() => {
+        if (examSubmitted) return;
+        examTimeLeft--;
+        document.getElementById('exam-timer').textContent = formatTime(Math.max(0, examTimeLeft));
+        if (examTimeLeft <= 0) submitExam();
+      }, 1000);
+
+      renderExam();
+    }
+
+    function submitExam() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      if (examInterval) clearInterval(examInterval);
+      document.getElementById('exam-submit-btn').classList.add('hidden');
+
+      let p1Correct = 0;
+      examMcqs.forEach((q, idx) => {
+        if (examMcqAns[idx] === q.a) p1Correct++;
+      });
+      const p1Score = p1Correct * 0.25; // max 5.0
+
+      // Thang điểm Đúng/Sai chuẩn (3 câu = 5.0 điểm, mỗi ý đúng ~0.4167đ hoặc theo bậc)
+      let p2RightItems = 0;
+      examTfs.forEach((tf, idx) => {
+        tf.items.forEach((it) => {
+          if (examTfAns[`${idx}-${it.key}`] === it.ans) p2RightItems++;
+        });
+      });
+      const p2Score = (p2RightItems / 12) * 5; // max 5.0
+      const total = p1Score + p2Score;
+
+      document.getElementById('exam-result-detail').textContent =
+        `Trắc nghiệm: ${p1Correct}/20 câu đúng (${p1Score.toFixed(2)}/5.0 đ) • Đúng/Sai: ${p2RightItems}/12 ý đúng (${p2Score.toFixed(2)}/5.0 đ)`;
+      document.getElementById('exam-total-score').textContent = total.toFixed(2);
+      const banner = document.getElementById('exam-result-banner');
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+
+      renderExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderExam() {
+      const container = document.getElementById('exam-questions-container');
+      const p1Html = examMcqs.map((q, idx) => {
+        const chosen = examMcqAns[idx];
+        return `
+          <div id="ex-m-${idx}" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+            <p class="font-semibold text-sm sm:text-base text-slate-800">
+              <span class="text-indigo-600 font-bold mr-1">Câu ${idx + 1}.</span> ${q.q}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.o.map((opt, optIdx) => {
+                const letter = ['A', 'B', 'C', 'D'][optIdx];
+                let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:border-indigo-400';
+                if (examSubmitted) {
+                  if (optIdx === q.a) cls = 'bg-emerald-50 border-emerald-500 text-emerald-800 font-semibold';
+                  else if (optIdx === chosen && chosen !== q.a) cls = 'bg-rose-50 border-rose-500 text-rose-800 font-semibold';
+                } else if (chosen === optIdx) {
+                  cls = 'bg-indigo-600 text-white border-indigo-600 font-medium';
+                }
+                return `
+                  <button ${examSubmitted ? 'disabled' : ''} onclick="setExamMcq(${idx}, ${optIdx})" class="p-3 rounded-xl border text-left text-sm transition flex items-start gap-2 ${cls}">
+                    <span class="font-bold shrink-0">${letter}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const p2Html = examTfs.map((tf, idx) => `
+        <div id="ex-tf-${idx}" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <h3 class="font-bold text-sm sm:text-base text-indigo-700">Câu ${idx + 1} (Đúng / Sai): ${tf.title.replace(/^Câu \d+:\s*/, '')}</h3>
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-indigo-500 text-sm leading-relaxed text-slate-700 italic">${tf.passage}</div>
+          <div class="space-y-2.5">
+            ${tf.items.map((it) => {
+              const k = `${idx}-${it.key}`;
+              const val = examTfAns[k];
+              let boxCls = 'bg-slate-50 border-slate-200';
+              if (examSubmitted) {
+                boxCls = val === it.ans ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400';
+              }
+              return `
+                <div class="p-3 rounded-xl border ${boxCls} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="text-sm text-slate-800 flex-1">
+                    <span class="font-bold uppercase mr-1">${it.key})</span> ${it.text}
+                    ${examSubmitted ? `<div class="text-xs font-bold mt-1 ${val === it.ans ? 'text-emerald-700' : 'text-rose-700'}">Đáp án: ${it.ans ? 'Đúng (T)' : 'Sai (F)'}</div>` : ''}
+                  </div>
+                  <div class="flex gap-2 shrink-0">
+                    <button ${examSubmitted ? 'disabled' : ''} onclick="setExamTf('${k}', true)" class="px-3 py-1 rounded-lg text-xs font-bold border ${
+                      val === true ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-300'
+                    }">T</button>
+                    <button ${examSubmitted ? 'disabled' : ''} onclick="setExamTf('${k}', false)" class="px-3 py-1 rounded-lg text-xs font-bold border ${
+                      val === false ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-300'
+                    }">F</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">Phần I. Trắc nghiệm khách quan (20 câu • 5.0 điểm)</h2>
+          ${p1Html}
+        </div>
+        <div class="space-y-4 pt-2">
+          <h2 class="text-lg font-bold text-slate-900">Phần II. Câu hỏi Đúng / Sai theo tư liệu (3 câu • 5.0 điểm)</h2>
+          ${p2Html}
+        </div>
+      `;
+
+      // Question Palette
+      document.getElementById('palette-mcq').innerHTML = examMcqs.map((q, idx) => {
+        const done = examMcqAns[idx] !== undefined;
+        let cls = 'bg-slate-100 text-slate-600';
+        if (examSubmitted) {
+          cls = examMcqAns[idx] === q.a ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+        } else if (done) {
+          cls = 'bg-indigo-600 text-white';
+        }
+        return `<a href="#ex-m-${idx}" class="h-8 rounded-lg text-xs font-bold flex items-center justify-center transition ${cls}">${idx + 1}</a>`;
+      }).join('');
+
+      document.getElementById('palette-tf').innerHTML = examTfs.map((tf, idx) => {
+        const doneAll = tf.items.every((it) => examTfAns[`${idx}-${it.key}`] !== undefined);
+        const cls = doneAll ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600';
+        return `<a href="#ex-tf-${idx}" class="h-8 rounded-lg text-xs font-bold flex items-center justify-center transition ${cls}">Đ/S ${idx + 1}</a>`;
+      }).join('');
+    }
+
+    window.setExamMcq = function (idx, optIdx) {
+      examMcqAns[idx] = optIdx;
+      renderExam();
+    };
+    window.setExamTf = function (k, val) {
+      examTfAns[k] = val;
+      renderExam();
+    };
+
+    document.getElementById('exam-new-btn').addEventListener('click', generateNewExam);
+    document.getElementById('exam-submit-btn').addEventListener('click', submitExam);
+
+    // =========================================================
+    // INIT
+    // =========================================================
+    renderEssay();
+    renderMcq();
+    renderTf();
+  </script>
+</body>
+</html>
